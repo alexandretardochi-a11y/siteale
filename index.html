@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alexandre Tardochi · Product Designer Specialist</title>
+<meta name="description" content="Product Designer Specialist baseado em São Paulo. Design Systems, UX Research e produtos SaaS B2B/B2C." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 86'><g fill='none' stroke='%23c9a55a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'><path d='M44,5 L56,5 L50,32'/><path d='M56,5 L92,78 L68,64'/><path d='M8,78 L92,78'/><path d='M44,5 L8,78 L32,64'/><path d='M50,32 L32,64 L68,64 Z'/></g></svg>" />
+<style>
+  :root {
+    --bg:        #0c0b0a;
+    --bg-2:      #121110;
+    --bg-3:      #1a1816;
+    --bg-deep:   #070706;
+    --ink:       #ece7da;
+    --ink-mute:  #8a857a;
+    --ink-faint: #5a564f;
+    --gold:      #c9a55a;
+    --gold-soft: #d8bd80;
+    --line:      rgba(236,231,218,.08);
+    --line-s:    rgba(236,231,218,.14);
+    --display:   'Space Grotesk', system-ui, sans-serif;
+    --sans:      'Inter', system-ui, sans-serif;
+    --mono:      'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(1100px 700px at 18% -10%, rgba(201,165,90,.06), transparent 60%),
+      radial-gradient(900px 600px at 100% 25%, rgba(201,165,90,.035), transparent 60%),
+      var(--bg);
+  }
+
+  /* subtle noise */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: .55; mix-blend-mode: overlay;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--gold); color: var(--bg); }
+
+  /* ---- TYPOGRAPHY UTILS ---- */
+  .display { font-family: var(--display); font-weight: 500; letter-spacing: -0.025em; line-height: 0.98; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-mute); font-weight: 400;
+  }
+  .eyebrow .dot {
+    display: inline-block; width: 5px; height: 5px;
+    background: var(--gold); border-radius: 50%;
+    margin: 0 10px 2px 0; vertical-align: middle;
+  }
+
+  /* ---- LAYOUT ---- */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 2; }
+  section { position: relative; z-index: 2; }
+
+  /* ---- NAV ---- */
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(12,11,10,0.78);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; max-width: 1280px; margin: 0 auto;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .nav-brand .penrose { width: 22px; height: 22px; color: var(--gold); flex-shrink: 0; }
+  .nav-label {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute);
+  }
+  .nav-label b { color: var(--ink); font-weight: 500; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-mute); transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ---- PENROSE SYMBOL (shared via SVG defs) ---- */
+  .penrose { display: inline-flex; align-items: center; justify-content: center; color: var(--gold); }
+  .penrose svg { width: 100%; height: 100%; }
+
+  /* ---- HERO ---- */
+  .hero {
+    padding: 140px 0 100px;
+    min-height: 100vh;
+    display: flex; align-items: center;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-tag {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 38px;
+  }
+  .hero-tag::after {
+    content: ""; flex: 1; height: 1px;
+    background: var(--line-s); max-width: 120px;
+  }
+  h1.name {
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(54px, 7.6vw, 112px);
+    line-height: .92; letter-spacing: -0.035em;
+  }
+  h1.name .light { display: block; font-weight: 300; }
+  h1.name .accent { color: var(--gold); font-weight: 400; }
+  .hero-spec {
+    margin-top: 32px;
+    font-family: var(--sans); font-size: 15px;
+    letter-spacing: .01em; color: var(--ink-mute);
+    line-height: 1.7; max-width: 480px;
+  }
+  .hero-spec .pipe { color: var(--gold); margin: 0 8px; }
+  .hero-tagline {
+    margin-top: 36px;
+    font-family: var(--display); font-size: 22px;
+    line-height: 1.4; color: var(--ink);
+    max-width: 480px; font-weight: 400; letter-spacing: -0.01em;
+  }
+  .hero-tagline::before {
+    content: ""; display: block; width: 42px; height: 1px;
+    background: var(--gold); margin-bottom: 20px;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 48px; }
+
+  /* ---- BUTTONS ---- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .18em; text-transform: uppercase;
+    border: 1px solid var(--line-s); color: var(--ink);
+    background: transparent;
+    transition: all .35s cubic-bezier(.2,.7,.2,1);
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .btn::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--ink); transform: translateY(101%);
+    transition: transform .4s cubic-bezier(.2,.7,.2,1); z-index: 0;
+  }
+  .btn:hover::before { transform: translateY(0); }
+  .btn:hover { color: var(--bg); border-color: var(--ink); }
+  .btn span, .btn svg { position: relative; z-index: 1; }
+  .btn.gold { border-color: var(--gold); color: var(--bg); background: var(--gold); }
+  .btn.gold::before { background: var(--gold-soft); }
+  .btn.gold:hover { color: var(--bg); }
+  .btn svg { width: 12px; height: 12px; }
+
+  /* ---- PORTRAIT ---- */
+  .portrait-wrap { position: relative; justify-self: end; width: 100%; max-width: 440px; }
+  .portrait-frame {
+    position: relative; aspect-ratio: 4/5;
+    background: var(--bg-2); overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), calc(100% - 48px) 100%, 0 100%);
+  }
+  .portrait-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 22%;
+    filter: saturate(.7) contrast(1.05) brightness(.92);
+  }
+  .portrait-frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(12,11,10,0) 30%, rgba(12,11,10,.55) 100%),
+      linear-gradient(180deg, rgba(12,11,10,.18), rgba(12,11,10,0) 25%);
+  }
+  /* gold outline matching the clip-path */
+  .portrait-outline {
+    position: absolute; inset: 0; pointer-events: none;
+    clip-path: polygon(
+      0 0, 100% 0,
+      100% calc(100% - 48px), calc(100% - 48px) 100%,
+      0 100%,
+      0 calc(100% - 1px),
+      calc(100% - 48px - 1px) calc(100% - 1px),
+      calc(100% - 1px) calc(100% - 48px - 1px),
+      calc(100% - 1px) 1px,
+      1px 1px,
+      1px 100%,
+      0 100%
+    );
+    background: var(--gold); opacity: .85;
+  }
+
+  /* ---- SEPARATOR ---- */
+  .sep {
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 0; gap: 24px; position: relative; z-index: 2;
+  }
+  .sep::before, .sep::after {
+    content: ""; flex: 1; height: 1px;
+    background: var(--line); max-width: 200px;
+  }
+  .sep .penrose { width: 46px; height: 46px; }
+
+  /* ---- SECTION HEADER ---- */
+  .sec-head { display: block; margin-bottom: 72px; max-width: 760px; }
+  .sec-title {
+    font-family: var(--display);
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 500; line-height: 1; letter-spacing: -0.03em;
+  }
+  .sec-title .it { color: var(--gold); font-weight: 400; }
+  .sec-sub {
+    font-family: var(--sans); font-size: 14px;
+    color: var(--ink-mute); max-width: 540px;
+    margin-top: 18px; line-height: 1.75;
+  }
+
+  /* ---- ABOUT ---- */
+  .about { padding: 80px 0 120px; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 96px; align-items: start;
+  }
+  .about-headline {
+    font-family: var(--display); font-weight: 400;
+    font-size: 34px; line-height: 1.2;
+    color: var(--ink); letter-spacing: -0.02em;
+    margin-bottom: 36px;
+  }
+  .about-headline .accent { color: var(--gold); }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; border-top: 1px solid var(--line); padding-top: 36px;
+  }
+  .stat .num {
+    font-family: var(--display); font-size: 54px;
+    line-height: 1; color: var(--ink); font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+  .stat .num span { color: var(--gold); font-weight: 300; }
+  .stat .lbl {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink-mute); margin-top: 10px; line-height: 1.55;
+  }
+  .about-body p { font-size: 16px; line-height: 1.85; color: var(--ink); margin-bottom: 18px; }
+  .about-body p + p { color: var(--ink-mute); }
+
+  /* ---- PROCESS ---- */
+  .process {
+    padding: 60px 0 140px;
+    background: var(--bg-deep); margin-top: 40px;
+    position: relative; isolation: isolate;
+  }
+  .process::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(800px 500px at 80% 0%, rgba(201,165,90,.06), transparent 60%);
+  }
+  .process .wrap { padding-top: 80px; }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .process-card {
+    background: var(--bg-2); border: 1px solid var(--line);
+    padding: 40px 36px 36px;
+    min-height: 300px;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+    transition: border-color .4s ease, background .4s ease;
+  }
+  .process-card:hover { border-color: var(--gold); background: #161412; }
+  .pc-num {
+    font-family: var(--display); font-size: 14px;
+    letter-spacing: .2em; color: var(--gold); font-weight: 500;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .pc-num::after { content: ""; flex: 1; height: 1px; background: var(--line-s); max-width: 60px; }
+  .pc-icon { margin-top: 28px; width: 34px; height: 34px; color: var(--gold); }
+  .pc-title {
+    margin-top: 28px;
+    font-family: var(--display); font-weight: 500;
+    font-size: 26px; line-height: 1.1; letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .pc-body {
+    margin-top: 16px;
+    font-size: 14px; line-height: 1.75; color: var(--ink-mute);
+  }
+
+  /* ---- EXPERIENCE ---- */
+  .experience { padding: 140px 0 120px; }
+  .timeline { display: grid; gap: 0; }
+  .xp {
+    display: grid; grid-template-columns: 220px 1fr;
+    gap: 80px; padding: 48px 0;
+    border-top: 1px solid var(--line); align-items: start;
+  }
+  .xp:last-child { border-bottom: 1px solid var(--line); }
+  .xp-date {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-mute); line-height: 1.8;
+  }
+  .xp-date b {
+    color: var(--ink); font-weight: 500; display: block;
+    letter-spacing: .16em; font-size: 11px; margin-bottom: 6px;
+  }
+  .xp-date .dur {
+    display: block; color: var(--gold);
+    font-family: var(--display); font-size: 14px;
+    letter-spacing: -0.01em; text-transform: none;
+    margin-top: 8px; font-weight: 400; font-style: normal;
+  }
+  .xp-company {
+    font-family: var(--display); font-size: 34px;
+    line-height: 1.05; font-weight: 500; letter-spacing: -0.02em;
+  }
+  .xp-roles {
+    display: flex; flex-wrap: wrap; gap: 6px 18px;
+    margin-top: 14px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--ink-mute);
+  }
+  .xp-roles span { display: inline-flex; align-items: center; gap: 10px; }
+  .xp-roles span::before {
+    content: ""; width: 5px; height: 5px;
+    background: var(--gold); transform: rotate(45deg); flex-shrink: 0;
+  }
+  .xp-desc {
+    margin-top: 20px; font-size: 15px;
+    line-height: 1.85; color: var(--ink); max-width: 680px;
+  }
+
+  /* ---- SKILLS + LANGUAGES ---- */
+  .skills-section { padding: 60px 0 120px; }
+  .duo {
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 96px; align-items: start;
+  }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    padding: 11px 18px; border: 1px solid var(--gold);
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .16em; text-transform: uppercase;
+    color: var(--ink); background: transparent;
+    transition: all .3s;
+  }
+  .pill:hover { background: var(--gold); color: var(--bg); }
+  .lang-list { display: flex; flex-direction: column; }
+  .lang-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 18px 0; border-top: 1px solid var(--line);
+  }
+  .lang-row:last-child { border-bottom: 1px solid var(--line); }
+  .lang-name { font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+  .lang-lvl { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+
+  /* ---- EDUCATION ---- */
+  .education { padding: 60px 0 120px; }
+  .edu-list { display: grid; gap: 0; }
+  .edu-row {
+    display: grid; grid-template-columns: 140px 1fr 1fr;
+    gap: 48px; padding: 28px 0;
+    border-top: 1px solid var(--line); align-items: baseline;
+  }
+  .edu-row:last-child { border-bottom: 1px solid var(--line); }
+  .edu-year { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; color: var(--gold); }
+  .edu-school { font-family: var(--display); font-size: 22px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; }
+  .edu-degree { font-size: 14px; color: var(--ink-mute); line-height: 1.55; }
+
+  /* ---- PORTFOLIO ---- */
+  .portfolio { padding: 80px 0 120px; }
+  .port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .port-card {
+    position: relative; background: var(--bg-2); color: var(--ink);
+    padding: 48px 44px; min-height: 340px; overflow: hidden;
+    border: 1px solid var(--line-s);
+    transition: transform .5s cubic-bezier(.2,.7,.2,1), border-color .4s, background .4s;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .port-card:hover { transform: translateY(-6px); border-color: var(--gold); background: #161412; }
+  .pc-kick { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .port-title {
+    font-family: var(--display); font-size: 54px;
+    font-weight: 500; line-height: 1; margin-top: 22px; letter-spacing: -0.03em;
+  }
+  .port-title .it { color: var(--gold); font-weight: 400; }
+  .port-body { margin-top: 16px; color: var(--ink-mute); font-size: 14px; line-height: 1.7; max-width: 340px; }
+  .port-foot {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-top: 48px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .port-url { color: var(--ink-faint); }
+  .port-go { color: var(--gold); display: inline-flex; align-items: center; gap: 10px; transition: gap .35s; }
+  .port-card:hover .port-go { gap: 18px; }
+  .port-deco {
+    position: absolute; right: -30px; top: -30px;
+    opacity: .10; color: var(--gold); pointer-events: none;
+  }
+  .port-deco .penrose { width: 200px; height: 200px; }
+
+  /* ---- CONTACT ---- */
+  .contact {
+    background: var(--bg-deep); color: var(--ink);
+    padding: 160px 0; position: relative; isolation: isolate;
+  }
+  .contact::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(800px 500px at 50% 0%, rgba(201,165,90,.10), transparent 60%);
+  }
+  .contact-inner { text-align: center; max-width: 900px; margin: 0 auto; }
+  .contact .eyebrow { color: var(--gold); }
+  .contact h2 {
+    font-family: var(--display);
+    font-size: clamp(56px, 8vw, 116px);
+    font-weight: 500; line-height: .94; letter-spacing: -0.035em;
+    margin-top: 24px;
+  }
+  .contact h2 .it { color: var(--gold); font-weight: 300; }
+  .contact .sub {
+    margin: 32px auto 0;
+    font-family: var(--display); font-size: 22px;
+    color: var(--ink-mute); font-weight: 400;
+    letter-spacing: -0.01em; line-height: 1.5; max-width: 560px;
+  }
+  .mailto {
+    display: inline-block; margin-top: 56px;
+    font-family: var(--display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 500; letter-spacing: -0.025em;
+    color: var(--ink); position: relative; padding-bottom: 8px;
+  }
+  .mailto::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 1px; background: var(--gold);
+    transform: scaleX(.4); transform-origin: left;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .mailto:hover::after { transform: scaleX(1); }
+  .contact-links { margin-top: 64px; display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .contact-links a {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .22em; text-transform: uppercase;
+    color: var(--ink-mute); transition: color .25s;
+  }
+  .contact-links a:hover { color: var(--gold); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--bg-deep); color: var(--ink-faint);
+    padding: 48px 0; border-top: 1px solid var(--line); position: relative; z-index: 2;
+  }
+  .footer-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 14px; }
+  .footer-brand .penrose { width: 20px; height: 20px; }
+
+  /* ---- SCROLL REVEAL ---- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .08s; }
+  .reveal.d2 { transition-delay: .16s; }
+  .reveal.d3 { transition-delay: .24s; }
+  .reveal.d4 { transition-delay: .32s; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 1080px) {
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .duo { grid-template-columns: 1fr; gap: 64px; }
+  }
+  @media (max-width: 860px) {
+    .wrap { padding: 0 24px; }
+    .hero { padding: 120px 0 60px; min-height: auto; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .portrait-wrap { max-width: 340px; justify-self: start; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .sec-head { margin-bottom: 48px; }
+    .process-grid { grid-template-columns: 1fr; }
+    .xp { grid-template-columns: 1fr; gap: 18px; }
+    .port-grid { grid-template-columns: 1fr; }
+    .edu-row { grid-template-columns: 90px 1fr; gap: 18px; }
+    .edu-row .edu-degree { grid-column: 2; }
+    .nav-inner { padding: 14px 24px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 520px) {
+    .about-stats { grid-template-columns: 1fr; gap: 18px; }
+    .contact { padding: 110px 0; }
+    h1.name { font-size: 54px; }
+    .portrait-frame { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Penrose impossible triangle (Penrose tribar) — vector SVG, 10-line construction -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="penrose" viewBox="0 0 100 86">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Top impossible corner: right arm in front (L-shape) -->
+        <path d="M44,5 L56,5 L50,32"/>
+        <!-- Right arm outer edge + bottom-right corner cap -->
+        <path d="M56,5 L92,78 L68,64"/>
+        <!-- Bottom arm outer edge -->
+        <path d="M8,78 L92,78"/>
+        <!-- Left arm outer edge + bottom-left corner cap (left arm in front) -->
+        <path d="M44,5 L8,78 L32,64"/>
+        <!-- Inner triangle (central void) -->
+        <path d="M50,32 L32,64 L68,64 Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============================================================ NAV -->
+<nav class="top">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="penrose" style="width:22px;height:22px"><svg><use href="#penrose"/></svg></span>
+      <span class="nav-label"><b>Alexandre Tardochi</b> · São Paulo, BR</span>
+    </div>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#processo">Processo</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <div>
+        <div class="hero-tag eyebrow reveal">
+          <span class="dot"></span>Product Designer Specialist · São Paulo · BR
+        </div>
+        <h1 class="name display reveal d1">
+          Alexandre<br>
+          <span class="light">Tardochi<span class="accent">.</span></span>
+        </h1>
+        <div class="hero-spec reveal d2">
+          Design Systems <span class="pipe">·</span> UX Research <span class="pipe">·</span> Produtos SaaS
+        </div>
+        <p class="hero-tagline reveal d3">
+          Design que resolve problemas reais, do insight à entrega.
+        </p>
+        <div class="hero-cta reveal d4">
+          <a class="btn gold" href="#contato">
+            <span>Entre em contato</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/tardochi" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+          <a class="btn" href="https://www.behance.net/tardochi" target="_blank" rel="noopener"><span>Behance</span></a>
+        </div>
+      </div>
+
+      <div class="portrait-wrap reveal d2">
+        <div class="portrait-frame">
+          <img src="alexandre.jpg" alt="Alexandre Tardochi, Product Designer Specialist">
+          <div class="portrait-outline" aria-hidden="true"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- separator -->
+<div class="sep" aria-hidden="true">
+  <span class="penrose" style="width:46px;height:46px"><svg><use href="#penrose"/></svg></span>
+</div>
+
+<!-- ============================================================ ABOUT -->
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">Sobre <span class="it">o trabalho.</span></h2>
+      <p class="sec-sub">Mais de uma década projetando produtos digitais, dos primeiros pixels em editorial à liderança de design em SaaS B2B.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="reveal d1">
+        <h3 class="about-headline">
+          Liderança de design,<br>
+          pesquisa com usuários<br>
+          e <span class="accent">design systems</span><br>
+          escaláveis.
+        </h3>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="num">3<span>+</span></div>
+            <div class="lbl">anos liderando<br>times multifuncionais</div>
+          </div>
+          <div class="stat">
+            <div class="num">15<span>y</span></div>
+            <div class="lbl">de carreira<br>em design</div>
+          </div>
+          <div class="stat">
+            <div class="num">B2B<span>·</span>B2C</div>
+            <div class="lbl">SaaS, fintech<br>e plataformas</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-body reveal d2">
+        <p>Product Design Lead com mais de 3 anos liderando times multifuncionais em produtos SaaS B2B e B2C. Especialista em estruturação de equipes, implementação de Design Systems e condução de pesquisas com usuários.</p>
+        <p>Trabalha end-to-end com base em dados e centrado no usuário, gerando experiências eficazes e escaláveis. Busca desafios que permitam impulsionar a estratégia de design, aumentar a eficiência dos times e fortalecer a cultura de inovação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- separator -->
+<div class="sep" aria-hidden="true">
+  <span class="penrose" style="width:46px;height:46px"><svg><use href="#penrose"/></svg></span>
+</div>
+
+<!-- ============================================================ PROCESS -->
+<section class="process" id="processo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">Processo <span class="it">de design.</span></h2>
+      <p class="sec-sub">Seis etapas inspiradas no double diamond. Não é um caminho linear, é um repertório de ferramentas para passar do problema confuso ao produto que funciona.</p>
+    </div>
+
+    <div class="process-grid">
+
+      <article class="process-card reveal">
+        <div class="pc-num">01</div>
+        <svg class="pc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="6"/>
+          <path d="M20 6v4M20 30v4M6 20h4M30 20h4"/>
+        </svg>
+        <h3 class="pc-title">Entendimento</h3>
+        <p class="pc-body">Compreender o problema em profundidade, investigando subproblemas e priorizando o que faz sentido resolver. Quanto mais contexto, melhores as decisões.</p>
+      </article>
+
+      <article class="process-card reveal d1">
+        <div class="pc-num">02</div>
+        <svg class="pc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="17" cy="17" r="10"/><path d="M25 25l8 8M13 17h8M17 13v8"/>
+        </svg>
+        <h3 class="pc-title">Pesquisa</h3>
+        <p class="pc-body">Afunilar hipóteses através de UX Research, conhecendo melhor as necessidades, comportamentos e expectativas das pessoas usuárias.</p>
+      </article>
+
+      <article class="process-card reveal d2">
+        <div class="pc-num">03</div>
+        <svg class="pc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M6 20h28M14 12l-8 8 8 8M26 12l8 8-8 8"/>
+        </svg>
+        <h3 class="pc-title">Ponto de Vista</h3>
+        <p class="pc-body">Validar os aprendizados com stakeholders e garantir alinhamento de todas as partes sobre a direção do projeto antes de avançar.</p>
+      </article>
+
+      <article class="process-card reveal">
+        <div class="pc-num">04</div>
+        <svg class="pc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M20 4v6M20 30v6M4 20h6M30 20h6M9 9l4 4M27 27l4 4M31 9l-4 4M9 31l4-4"/>
+          <circle cx="20" cy="20" r="6"/>
+        </svg>
+        <h3 class="pc-title">Ideação</h3>
+        <p class="pc-body">Brainstorms para gerar múltiplas soluções possíveis para o problema definido, explorando ao máximo o potencial criativo sem julgamentos prematuros.</p>
+      </article>
+
+      <article class="process-card reveal d1">
+        <div class="pc-num">05</div>
+        <svg class="pc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="7" y="9" width="26" height="18" rx="1"/>
+          <path d="M14 32h12M20 27v5M12 14h10M12 18h16M12 22h8"/>
+        </svg>
+        <h3 class="pc-title">Prototipagem</h3>
+        <p class="pc-body">Dar vida à solução vencedora através de protótipos, forma rápida e barata de tangibilizar ideias, reduzir riscos e preparar validações.</p>
+      </article>
+
+      <article class="process-card reveal d2">
+        <div class="pc-num">06</div>
+        <svg class="pc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M8 8h24v24H8z"/><path d="M14 20l4 4 8-10"/>
+        </svg>
+        <h3 class="pc-title">Testes</h3>
+        <p class="pc-body">Colocar o protótipo à prova com usuários reais para validar se a solução entrega o resultado esperado, antes de qualquer linha de código ser escrita.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- separator -->
+<div class="sep" aria-hidden="true">
+  <span class="penrose" style="width:46px;height:46px"><svg><use href="#penrose"/></svg></span>
+</div>
+
+<!-- ============================================================ EXPERIENCE -->
+<section class="experience" id="experiencia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">Experiência <span class="it">profissional.</span></h2>
+      <p class="sec-sub">Quinze anos atravessando agência, consultoria, startup e SaaS. Cada parada deixou um aprendizado sobre como times de design entregam valor.</p>
+    </div>
+
+    <div class="timeline">
+
+      <article class="xp reveal">
+        <div class="xp-date">
+          <b>Fev 2023, Presente</b>
+          São Paulo · BR
+          <span class="dur">3 anos e 4 meses</span>
+        </div>
+        <div class="xp-body">
+          <h3 class="xp-company">Hedgepoint Global Markets</h3>
+          <div class="xp-roles"><span>Product Designer Specialist</span></div>
+          <p class="xp-desc">Analisa dados e tendências de mercado para identificar oportunidades de design. Conduz pesquisas com usuários, desenvolve wireframes e protótipos, e trabalha em estreita colaboração com times de engenharia e produto para garantir viabilidade técnica das soluções. Realiza testes de usabilidade e itera designs com base em feedbacks, mantendo-se sempre atualizado com tendências de design e tecnologia.</p>
+        </div>
+      </article>
+
+      <article class="xp reveal">
+        <div class="xp-date">
+          <b>Out 2019, Fev 2023</b>
+          São Paulo · BR
+          <span class="dur">3 anos e 5 meses</span>
+        </div>
+        <div class="xp-body">
+          <h3 class="xp-company">Pontaltech International</h3>
+          <div class="xp-roles">
+            <span>Product Design Lead · Jan 2022, Fev 2023</span>
+            <span>Product Designer · Out 2019, Jan 2022</span>
+          </div>
+          <p class="xp-desc">Liderou equipe de designers na construção e melhoria de produtos digitais, conduzindo processos de Product Discovery e implementando o Design System dos produtos. Realizou pesquisas com usuários, testes de usabilidade e mapeamento de jornadas para produtos complexos. Foi referência em gestão, cultura e atração de talentos de design, fortalecendo a cultura de design centrado no usuário e alinhando soluções às necessidades de negócio com stakeholders.</p>
+        </div>
+      </article>
+
+      <article class="xp reveal">
+        <div class="xp-date">
+          <b>Jun 2019, Out 2019</b>
+          São Paulo · BR
+          <span class="dur">5 meses</span>
+        </div>
+        <div class="xp-body">
+          <h3 class="xp-company">Keyrus</h3>
+          <div class="xp-roles"><span>Product Designer</span></div>
+          <p class="xp-desc">Consultoria internacional em Tecnologia e Dados. Realizou entrevistas com todos os níveis hierárquicos de grandes empresas, mapeamento de jornada do usuário, task maps, sitemaps e prototipação. Desenvolveu interfaces UI para dashboards (Power BI, Qlik Sense, Qlik View) e portais Sharepoint.</p>
+        </div>
+      </article>
+
+      <article class="xp reveal">
+        <div class="xp-date">
+          <b>Ago 2018, Jun 2019</b>
+          São Paulo · BR
+          <span class="dur">11 meses</span>
+        </div>
+        <div class="xp-body">
+          <h3 class="xp-company">Car10</h3>
+          <div class="xp-roles"><span>Product Designer</span></div>
+          <p class="xp-desc">Startup focada em melhorar a experiência entre clientes e oficinas. Responsável pelo design estratégico, usabilidade e interface do produto, web e mobile, além de colaborar na estratégia de conteúdo, marketing e identidade da marca.</p>
+        </div>
+      </article>
+
+      <article class="xp reveal">
+        <div class="xp-date">
+          <b>Mai 2018, Set 2018</b>
+          São Paulo · BR
+          <span class="dur">5 meses</span>
+        </div>
+        <div class="xp-body">
+          <h3 class="xp-company">Promobit</h3>
+          <div class="xp-roles"><span>Designer Digital</span></div>
+          <p class="xp-desc">Criação e desenvolvimento de peças para mídias sociais, e-mail marketing e banners para website utilizando pacote Adobe (Photoshop, InDesign, Illustrator).</p>
+        </div>
+      </article>
+
+      <article class="xp reveal">
+        <div class="xp-date">
+          <b>Jul 2017, Out 2017</b>
+          São Paulo · BR
+          <span class="dur">4 meses</span>
+        </div>
+        <div class="xp-body">
+          <h3 class="xp-company">Ruby Rose Cosméticos</h3>
+          <div class="xp-roles"><span>Designer Digital</span></div>
+          <p class="xp-desc">Direção de arte digital, mídias sociais, posts estáticos, gifs, anúncios, vídeos e website. Desenvolvimento de logotipo e identidade visual.</p>
+        </div>
+      </article>
+
+      <article class="xp reveal">
+        <div class="xp-date">
+          <b>Out 2011, Mai 2018</b>
+          São Paulo · BR
+          <span class="dur">com intervalo · 6 anos e 4 meses</span>
+        </div>
+        <div class="xp-body">
+          <h3 class="xp-company">Questa Comunicação</h3>
+          <div class="xp-roles">
+            <span>Designer Gráfico · Nov 2017, Mai 2018</span>
+            <span>Assistente de Arte · Out 2011, Jun 2017</span>
+          </div>
+          <p class="xp-desc">Criação, desenvolvimento, finalização, diagramação e produção de materiais gráficos diversos. Participação em projetos de revistas, materiais de eventos e PDV. Desenvolvimento de arte e diagramação para tabloides.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- separator -->
+<div class="sep" aria-hidden="true">
+  <span class="penrose" style="width:46px;height:46px"><svg><use href="#penrose"/></svg></span>
+</div>
+
+<!-- ============================================================ SKILLS + LANGUAGES -->
+<section class="skills-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">Habilidades <span class="it">&amp; idiomas.</span></h2>
+      <p class="sec-sub">Repertório técnico e linguístico, ferramentas a serviço da prática.</p>
+    </div>
+
+    <div class="duo">
+      <div class="reveal d1">
+        <div class="eyebrow" style="margin-bottom:22px"><span class="dot"></span>Disciplinas &amp; Ferramentas</div>
+        <div class="skills">
+          <span class="pill">Design Thinking</span>
+          <span class="pill">UX Research</span>
+          <span class="pill">Design de Interface</span>
+          <span class="pill">UX Design</span>
+          <span class="pill">Design Systems</span>
+          <span class="pill">Wireframes &amp; Protótipos</span>
+          <span class="pill">Usabilidade</span>
+          <span class="pill">Product Discovery</span>
+          <span class="pill">Stakeholder Management</span>
+          <span class="pill">Figma</span>
+          <span class="pill">Photoshop</span>
+          <span class="pill">Illustrator</span>
+          <span class="pill">InDesign</span>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="eyebrow" style="margin-bottom:22px"><span class="dot"></span>Idiomas</div>
+        <div class="lang-list">
+          <div class="lang-row"><span class="lang-name">Português</span><span class="lang-lvl">Nativo</span></div>
+          <div class="lang-row"><span class="lang-name">Inglês</span><span class="lang-lvl">Profissional</span></div>
+          <div class="lang-row"><span class="lang-name">Español</span><span class="lang-lvl">Básico</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- separator -->
+<div class="sep" aria-hidden="true">
+  <span class="penrose" style="width:46px;height:46px"><svg><use href="#penrose"/></svg></span>
+</div>
+
+<!-- ============================================================ EDUCATION -->
+<section class="education" id="formacao">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">Formação <span class="it">&amp; certificações.</span></h2>
+      <p class="sec-sub">Onde os fundamentos foram construídos, e continuam sendo atualizados.</p>
+    </div>
+
+    <div class="edu-list">
+      <div class="edu-row reveal">
+        <div class="edu-year">2020, 2021</div>
+        <div class="edu-school">Instituto de Gestão e Tecnologia da Informação</div>
+        <div class="edu-degree">MBA · Design de Interação</div>
+      </div>
+      <div class="edu-row reveal d1">
+        <div class="edu-year">2019</div>
+        <div class="edu-school">Mergo User Experience</div>
+        <div class="edu-degree">UI Design + Mobile</div>
+      </div>
+      <div class="edu-row reveal d1">
+        <div class="edu-year">2018</div>
+        <div class="edu-school">Faculdade Impacta Tecnologia</div>
+        <div class="edu-degree">Projeto UX Web</div>
+      </div>
+      <div class="edu-row reveal d2">
+        <div class="edu-year">2017, 2018</div>
+        <div class="edu-school">Udemy Academy</div>
+        <div class="edu-degree">Desenvolvimento Web</div>
+      </div>
+      <div class="edu-row reveal d2">
+        <div class="edu-year">2009, 2011</div>
+        <div class="edu-school">Universidade Estácio de Sá</div>
+        <div class="edu-degree">Bacharelado em Design Gráfico</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- separator -->
+<div class="sep" aria-hidden="true">
+  <span class="penrose" style="width:46px;height:46px"><svg><use href="#penrose"/></svg></span>
+</div>
+
+<!-- ============================================================ PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">Portfolio <span class="it">selecionado.</span></h2>
+      <p class="sec-sub">Para um recorte completo de cases e trajetória profissional, acesse os links abaixo.</p>
+    </div>
+
+    <div class="port-grid">
+
+      <a class="port-card reveal d1" href="https://www.behance.net/tardochi" target="_blank" rel="noopener">
+        <div>
+          <div class="pc-kick">01 · Cases visuais</div>
+          <div class="port-title">Behance <span class="it">portfolio.</span></div>
+          <p class="port-body">Projetos selecionados, estudos de caso e exploração visual, produtos digitais, design systems e direção de arte.</p>
+        </div>
+        <div class="port-foot">
+          <span class="port-url">behance.net/tardochi</span>
+          <span class="port-go">Visitar
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h14M11 1l4 4-4 4"/></svg>
+          </span>
+        </div>
+        <div class="port-deco">
+          <span class="penrose" style="width:200px;height:200px"><svg><use href="#penrose"/></svg></span>
+        </div>
+      </a>
+
+      <a class="port-card reveal d2" href="https://www.linkedin.com/in/tardochi" target="_blank" rel="noopener">
+        <div>
+          <div class="pc-kick">02 · Trajetória</div>
+          <div class="port-title">LinkedIn <span class="it">profile.</span></div>
+          <p class="port-body">Trajetória profissional, recomendações de colegas e atualizações sobre projetos, liderança e cultura de design.</p>
+        </div>
+        <div class="port-foot">
+          <span class="port-url">linkedin.com/in/tardochi</span>
+          <span class="port-go">Visitar
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h14M11 1l4 4-4 4"/></svg>
+          </span>
+        </div>
+        <div class="port-deco">
+          <span class="penrose" style="width:200px;height:200px"><svg><use href="#penrose"/></svg></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div class="eyebrow reveal"><span class="dot"></span>Vamos conversar</div>
+      <h2 class="reveal d1">Próximo <span class="it">projeto?</span></h2>
+      <div class="sub reveal d2">Aberto para conversar sobre liderança de design, oportunidades de produto e colaborações.</div>
+      <a class="mailto reveal d3" href="mailto:alexandre.tardochi@gmail.com">alexandre.tardochi@gmail.com</a>
+      <div class="contact-links reveal d4">
+        <a href="https://www.linkedin.com/in/tardochi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/tardochi" target="_blank" rel="noopener">Behance</a>
+        <a href="mailto:alexandre.tardochi@gmail.com">E-mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="penrose" style="width:20px;height:20px"><svg><use href="#penrose"/></svg></span>
+        <span>© 2026 Alexandre Tardochi · São Paulo</span>
+      </div>
+      <div>Crafted with intent</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.offsetTop - 40, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
